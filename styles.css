@@ -1,0 +1,66 @@
+:root{
+  --ink:#1f2328;
+  --paper:#f4f1ea;
+  --accent:#3a5a40;
+  --accent-dark:#2a4230;
+  --line:#d8d3c6;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.5;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px;}
+header.site-header{
+  padding:40px 0 20px;text-align:center;border-bottom:1px solid var(--line);
+}
+header.site-header h1{font-size:32px;margin:0 0 8px;}
+header.site-header p.tagline{font-size:16px;color:#555;margin:0 0 20px;}
+
+.btn{
+  display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+  padding:12px 28px;border-radius:6px;font-size:16px;font-weight:bold;
+}
+.btn:hover{background:var(--accent-dark);}
+
+section{padding:36px 0;border-bottom:1px solid var(--line);}
+section:last-of-type{border-bottom:none;}
+h2{font-size:22px;margin:0 0 16px;}
+
+.sheet-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;list-style:none;padding:0;margin:0;}
+.sheet-list li{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+}
+.sheet-list li strong{display:block;font-size:14px;margin-bottom:4px;}
+.sheet-list li span{font-size:13px;color:#555;}
+
+.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.preview-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;}
+.preview-card svg{width:100%;height:auto;border:1px solid var(--line);background:#fff;}
+.preview-card p{font-size:12px;margin:8px 0 0;color:#555;}
+
+.steps{counter-reset:step;list-style:none;padding:0;margin:0;}
+.steps li{
+  counter-increment:step;position:relative;padding-left:40px;margin-bottom:16px;font-size:15px;
+}
+.steps li::before{
+  content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:#fff;text-align:center;line-height:28px;font-size:14px;
+}
+
+.faq dt{font-weight:bold;margin-top:14px;font-size:15px;}
+.faq dd{margin:4px 0 0;font-size:14px;color:#444;}
+
+footer.site-footer{
+  text-align:center;padding:30px 0 50px;font-size:12px;color:#777;
+}
+footer.site-footer a{color:#777;}
+
+@media (max-width:640px){
+  .sheet-list{grid-template-columns:1fr;}
+  .previews{grid-template-columns:1fr;}
+  header.site-header h1{font-size:26px;}
+}
